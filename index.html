@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Dourado Crypto AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--muted:#9aabc2;--gold:#e8b84d;--line:#29374d}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#090e18 65%);color:#f4f6fa;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:26px 20px 18px;border-bottom:1px solid var(--line)}.brand{color:var(--gold);font-size:12px;letter-spacing:.18em;font-weight:800}
+    h1{margin:8px 0 4px;font-size:27px}header p,.muted{color:var(--muted);margin:0}
+    main{max-width:760px;margin:auto;padding:18px 16px 42px}.notice{background:#2b2416;border:1px solid #735b2b;color:#f4d58c;padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+    .wide{grid-column:1/-1}.eyebrow{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.value{font-size:23px;font-weight:750;margin:8px 0}.status{font-size:13px;color:#d5dfed}
+    .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e8b84d;margin-right:7px}
+    ul{padding-left:19px;margin:12px 0 0;color:#d5dfed}li{padding:5px 0}.tag{display:inline-block;border:1px solid #43516a;border-radius:20px;padding:5px 9px;margin:5px 5px 0 0;color:#dce5f2;font-size:12px}
+    label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input{width:100%;background:#0b1423;border:1px solid #40506a;border-radius:10px;color:white;padding:12px;font:inherit}
+    button{margin-top:10px;background:var(--gold);color:#17130a;border:0;border-radius:10px;padding:11px 15px;font-weight:750;font:inherit;cursor:pointer}
+    footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+    @media(max-width:430px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">DOURADO • CRYPTO</div><h1>Dourado Crypto AI</h1><p>Seu painel de acompanhamento cripto</p></header>
+  <main>
+    <div class="notice">Prévia inicial: este painel ainda não está conectado às corretoras nem consulta saldos em tempo real. Nenhuma chave ou senha é solicitada aqui.</div>
+    <section class="grid">
+      <article class="card"><div class="eyebrow">Carteiras</div><div class="value">0 conectadas</div><div class="status"><span class="dot"></span>Configuração pendente</div></article>
+      <article class="card"><div class="eyebrow">Saldo monitorado</div><div class="value">—</div><div class="status">Aguardando conexão segura</div></article>
+      <article class="card wide"><div class="eyebrow">Corretoras planejadas</div><div><span class="tag">Binance</span><span class="tag">OKX</span><span class="tag">Bybit</span><span class="tag">Coinbase</span><span class="tag">Mercado Bitcoin</span></div><p class="muted" style="font-size:13px;margin-top:12px">As integrações serão adicionadas uma por vez, usando permissões somente de leitura sempre que possível.</p></article>
+      <article class="card wide"><div class="eyebrow">Acompanhamento 1WIN</div><div class="value">Pontos / resgate</div><p class="muted">Área reservada para registrar pontos, carteira pública e verificar informações oficiais de elegibilidade. Ainda sem saldo confirmado.</p><label for="points">Anotação de pontos (opcional)</label><input id="points" type="text" placeholder="Digite seus pontos, se souber"><button id="save">Salvar neste aparelho</button><p id="saved" class="status" aria-live="polite"></p></article>
+      <article class="card wide"><div class="eyebrow">Próximas etapas</div><ul><li>Preparar o serviço seguro do painel.</li><li>Conectar fontes de dados de mercado.</li><li>Adicionar integrações de corretoras sem expor credenciais.</li><li>Verificar informações oficiais do token 1WIN.</li></ul></article>
+    </section>
+    <footer>Protótipo inicial • Nunca informe sua frase-semente ou chave privada.</footer>
+  </main>
+  <script>
+    const input=document.getElementById('points'), saved=document.getElementById('saved');
+    try{input.value=localStorage.getItem('dourado_1win_points')||''}catch(e){}
+    document.getElementById('save').addEventListener('click',()=>{try{localStorage.setItem('dourado_1win_points',input.value);saved.textContent='Anotação salva neste aparelho.'}catch(e){saved.textContent='Não foi possível salvar neste navegador.'}});
+  </script>
+</body>
+</html>
